@@ -158,6 +158,8 @@ const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } },
 };
+const RELAY = "https://ntfy.sh/";
+const topicOf = (S) => "arene-bohr-" + S + "-" + hash("bohr-topic:" + S).toString(36);
 const fmt = (n) => String(n).replace(".", ",");
 function norm(s) {
   return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -238,7 +240,7 @@ function legal() {
     <div class="panel">
       <p><b>Éditeur.</b> MEMORALL SAS, SIREN 943 720 250, 3 rue Cassette, 75006 Paris. Directeur de la publication : Florian Manicardi. Contact : contact@memorall.fr</p>
       <p><b>Hébergement.</b> GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-      <p><b>Données.</b> Aucun compte n’est demandé et rien n’est envoyé. Le prénom et les réponses restent sur l’appareil de l’élève ; le classement reste sur l’appareil du professeur.</p>
+      <p><b>Données.</b> Aucun compte n’est demandé. Les réponses restent sur l’appareil de l’élève. En fin de partie, seuls le prénom et le score sont transmis à l’écran du professeur par le service de messagerie ntfy.sh, qui les efface au plus tard après 12 heures.</p>
     </div></div>`);
   document.getElementById("back").onclick = route;
 }
@@ -284,7 +286,7 @@ function prof() {
           <div class="panel"><h3>Déroulé</h3>
             <ol class="steps"><li>Chaque élève scanne le QR code, écrit son prénom et révise les 29 diapositives du cours.</li>
             <li>Quand tu lances la compétition, un code de départ s’affiche ici. Les élèves le tapent : le cours disparaît et les 20 questions commencent.</li>
-            <li>À la fin, chaque élève obtient un code résultat. Saisis-les pour afficher le classement.</li></ol>
+            <li>À la fin, les scores arrivent tout seuls dans le classement. Si un téléphone n’a pas de réseau, l’élève te donne son code résultat à saisir.</li></ol>
             <p class="small muted">La vitesse ne compte pas. Les dernières questions rapportent plus (1 à 5 points, ${MAX} au total). « Je ne sais pas » vaut 0 point.</p>
           </div>
           <button class="btn primary big" id="go">Lancer la compétition</button>
@@ -302,21 +304,23 @@ function prof() {
         <p class="muted" style="max-width:60ch">Le cours disparaît des téléphones dès que le code est validé. Prenez votre temps : seule la justesse des réponses compte.</p>
       </div>
       <div class="host">${qrCard("Retardataires : scannez")}
-        <div class="panel"><h3>Quand tout le monde a terminé</h3><p class="muted">Chaque élève voit son score et un code résultat à cinq chiffres. Passe au classement pour les saisir.</p>
+        <div class="panel"><h3>Scores reçus : <span id="cnt" style="color:var(--sun)">0</span></h3><p class="muted">Chaque score arrive automatiquement dès qu’un élève termine. Tu peux afficher le classement à tout moment, il se met à jour tout seul.</p><p class="small muted" id="link">Connexion au classement…</p>
         <div class="row"><button class="btn primary big" id="rank">Passer au classement</button><button class="btn ghost" id="back">Revenir à la révision</button></div></div>
       </div>${footer}</div>`);
     bindReset();
+    listen(st, save, () => { const c = document.getElementById("cnt"); if (c) c.textContent = allRows(st).length; });
     document.getElementById("rank").onclick = () => { st.phase = "end"; save(); prof(); };
     document.getElementById("back").onclick = () => { st.phase = "prep"; save(); prof(); };
     return;
   }
   // classement
   view(`<div class="wrap">${top}
-    <h1>Classement</h1>
+    <div class="row" style="justify-content:space-between"><h1>Classement</h1><span class="small muted" id="link">Connexion au classement…</span></div>
     <div id="podium"></div>
     <div class="host" style="grid-template-columns:minmax(0,380px) minmax(0,1fr)">
       <form class="panel" id="add" autocomplete="off">
-        <h3>Ajouter un élève</h3>
+        <h3>Ajouter un élève à la main</h3>
+        <p class="small muted" style="margin:0">Seulement si son score n’est pas arrivé tout seul (téléphone sans réseau).</p>
         <label class="small muted" for="nm">Prénom</label><input class="field" id="nm" maxlength="24" required>
         <label class="small muted" for="cd">Code résultat (5 chiffres)</label><input class="field" id="cd" inputmode="numeric" maxlength="7" required>
         <button class="btn primary" type="submit">Ajouter au classement</button>
@@ -333,15 +337,15 @@ function prof() {
   bindReset();
   document.getElementById("back").onclick = () => { st.phase = "live"; save(); prof(); };
   const draw = () => {
-    const rows = st.rows.slice().sort((a, b) => b.s - a.s);
+    const rows = allRows(st).sort((a, b) => b.s - a.s);
     let rank = 0, last = null;
     rows.forEach((r, i) => { if (r.s !== last) { rank = i + 1; last = r.s; } r.rk = rank; });
     const pod = rows.slice(0, 3);
     document.getElementById("podium").innerHTML = pod.length ? `<div class="podium">${pod.map((r, i) => `<div class="p${i + 1}"><span>${r.rk === 1 ? "1er" : r.rk + "e"}</span><b>${esc(r.n)}</b><em>${fmt(r.s)}</em><span>sur ${MAX}</span></div>`).join("")}</div>` : "";
     document.getElementById("list").innerHTML = rows.length
       ? `<table><tr><th>#</th><th>Élève</th><th class="r">Points</th><th></th></tr>${rows.map((r) => `<tr><td>${r.rk}</td><td>${esc(r.n)}</td><td class="r"><b>${fmt(r.s)}</b> / ${MAX}</td><td class="r"><button class="link" data-id="${esc(r.id)}" aria-label="Retirer ${esc(r.n)}">Retirer</button></td></tr>`).join("")}</table>`
-      : `<p class="muted">Aucun score saisi pour l’instant.</p>`;
-    document.querySelectorAll("#list button[data-id]").forEach((b) => { b.onclick = () => { st.rows = st.rows.filter((r) => r.id !== b.dataset.id); save(); draw(); }; });
+      : `<p class="muted">Aucun score reçu pour l’instant. Ils apparaîtront ici dès que les élèves auront terminé.</p>`;
+    document.querySelectorAll("#list button[data-id]").forEach((b) => { b.onclick = () => { st.rows = st.rows.filter((r) => r.id !== b.dataset.id); st.hide = Object.assign(st.hide || {}, { [b.dataset.id]: 1 }); save(); draw(); }; });
   };
   document.getElementById("add").onsubmit = (e) => {
     e.preventDefault();
@@ -352,7 +356,38 @@ function prof() {
     st.rows.push({ id: String(Date.now()) + Math.random().toString(36).slice(2, 6), n, s }); save();
     msg.textContent = `${n} : ${fmt(s)} points.`; nm.value = ""; cd.value = ""; nm.focus(); draw();
   };
+  listen(st, save, draw);
   draw();
+}
+
+/* réception automatique des scores (une seule connexion par page) */
+let feed = null;
+function allRows(st) {
+  const hide = st.hide || {};
+  return st.rows.concat(Object.values(st.auto || {})).filter((r) => !hide[r.id]).map((r) => ({ ...r }));
+}
+function listen(st, save, onChange) {
+  const status = (t) => { const el = document.getElementById("link"); if (el) el.textContent = t; };
+  if (feed && feed.S === st.S) { feed.cb = onChange; status(feed.ok ? "Réception automatique des scores : active" : "Connexion au classement…"); return; }
+  if (feed) feed.es.close();
+  if (typeof EventSource === "undefined") { status("Réception automatique indisponible sur ce navigateur : saisis les codes résultat."); return; }
+  const es = new EventSource(RELAY + topicOf(st.S) + "/sse?since=all");
+  feed = { S: st.S, es, cb: onChange, ok: false };
+  const me = feed;
+  es.onopen = () => { me.ok = true; status("Réception automatique des scores : active"); };
+  es.onerror = () => { me.ok = false; status("Connexion perdue, nouvel essai en cours… (les codes résultat marchent toujours)"); };
+  es.onmessage = (ev) => {
+    let m; try { m = JSON.parse(JSON.parse(ev.data).message); } catch (e) { return; }
+    if (!m || typeof m.u !== "string" || typeof m.n !== "string") return;
+    const sc = readResult(st.S, m.c);
+    if (sc === null) return;
+    const cur = store.get(PK);
+    if (!cur || cur.S !== st.S) return;
+    st.auto = Object.assign(cur.auto || {}, { [m.u.slice(0, 40)]: { id: m.u.slice(0, 40), n: m.n.trim().slice(0, 24) || "Élève", s: sc } });
+    st.rows = cur.rows; st.hide = cur.hide; st.phase = cur.phase;
+    save();
+    if (me.cb) me.cb();
+  };
 }
 
 /* ---------- espace élève ---------- */
@@ -451,10 +486,24 @@ function student(S) {
       <div style="font-weight:700">points sur ${MAX}</div>
       <p class="muted">${full} réponse${full > 1 ? "s" : ""} parfaite${full > 1 ? "s" : ""} sur ${Q.length}.</p>
       <div class="panel" style="align-items:center;width:100%">
-        <div class="muted" style="font-weight:700">Ton code résultat, à donner au professeur</div>
+        <div class="msg" id="sent">${st.sent ? "Ton score est arrivé chez le professeur." : "Envoi de ton score au professeur…"}</div>
+        <div class="muted small">Ton code résultat, au cas où le professeur te le demande</div>
         <div class="rcode">${code}</div>
+        <button class="btn" id="resend" hidden>Renvoyer mon score</button>
       </div>
       ${footer}</div>`);
+    if (!st.uid) { st.uid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); save(); }
+    const out = document.getElementById("sent"), again = document.getElementById("resend");
+    const send = (tries) => {
+      fetch(RELAY + topicOf(S), { method: "POST", body: JSON.stringify({ u: st.uid, n: st.name, c: code }) })
+        .then((r) => { if (!r.ok) throw new Error(r.status); st.sent = true; save(); out.textContent = "Ton score est arrivé chez le professeur."; again.hidden = true; })
+        .catch(() => {
+          if (tries < 4) { out.textContent = "Envoi en cours…"; setTimeout(() => send(tries + 1), 3000 + Math.random() * 4000 * (tries + 1)); return; }
+          out.textContent = "Ton score n’a pas pu partir. Réessaie, ou donne ton code résultat au professeur."; again.hidden = false;
+        });
+    };
+    again.onclick = () => { again.hidden = true; send(0); };
+    if (!st.sent) send(0);
   }
 
   /* rendu de chaque type de question */
