@@ -140,7 +140,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <script src="qrcode.js"></script>
 <script>
 {
-const SHARE_URL = "https://memoire94000-dev.github.io/arene-bohr/";
+const SHARE_URL = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "";
 const TOTAL_SLIDES = 29;
 const app = document.getElementById("app");
 
