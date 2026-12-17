@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’Arène de Bohr</title>
+<meta name="author" content="Memorall">
+<meta name="description" content="Compétition en classe sur le modèle de l’atome de Bohr : révision du cours, vingt questions de difficulté croissante et classement final.">
+<meta property="og:title" content="L’Arène de Bohr">
+<meta property="og:description" content="Vingt questions sur le modèle de l’atome de Bohr, de plus en plus difficiles, et un classement à la fin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%230b1431%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23ff6b57%22/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1431;--bg2:#121d45;--panel:#17245a;--line:#2a3a7a;--ink:#eef2ff;--mute:#a9b4dd;--coral:#ff6b57;--teal:#2ec4b6;--sun:#ffd166;--ok:#3ddc97;--ko:#ff7a7a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#1d2d6b 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(24px,3.2vw,34px)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px clamp(16px,3vw,32px) 40px;display:flex;flex-direction:column;gap:20px}
+.narrow{max-width:760px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:Sora;font-weight:800;font-size:20px;letter-spacing:.01em}
+.logo b{color:var(--coral)}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+.btn{min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);font-weight:700}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.btn.big{min-height:60px;font-size:19px;padding:12px 28px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 6px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:14px}
+.field{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:#0e1838;color:var(--ink);padding:10px 14px;font-size:17px}
+.field:focus{border-color:var(--teal);outline:none}
+select.field{appearance:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+.hero p{font-size:18px;max-width:58ch}
+.atom{width:100%;max-width:460px;justify-self:center;aspect-ratio:1}
+.atom .orb{transform-origin:200px 200px;animation:spin 14s linear infinite}
+.atom .orb:nth-of-type(2){animation-duration:19s;animation-direction:reverse}
+.atom .orb:nth-of-type(3){animation-duration:24s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.atom .orb{animation:none}}
+.host{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+.qr{background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#0b1431}
+.qr svg{width:100%;height:auto;display:block}
+.qr .lbl{font-family:Sora;font-weight:800;font-size:20px}
+.qr .url{font-size:12px;word-break:break-all;text-align:center;color:#45507a}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.code{font-family:Sora;font-weight:800;font-size:clamp(80px,16vw,190px);letter-spacing:.08em;line-height:1;color:var(--sun);text-align:center}
+.badge{display:inline-block;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--mute)}
+.foot{margin-top:auto;padding-top:16px;color:var(--mute);font-size:13px;text-align:center}
+.foot button{background:none;border:0;color:inherit;text-decoration:underline;font-size:13px;min-height:44px}
+/* révision */
+.lock{position:sticky;top:0;z-index:5;background:rgba(11,20,49,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px clamp(16px,3vw,32px)}
+.lock .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.lock label{font-size:13px;color:var(--mute);font-weight:600;display:block;margin-bottom:4px}
+.slides{display:flex;flex-direction:column;gap:14px;max-width:1000px;margin:0 auto;width:100%}
+.slides figure{margin:0;background:#fff;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+.slides img{width:100%;height:100%;display:block;object-fit:contain}
+.slides figcaption{font-size:12px;color:var(--mute);text-align:right;padding:4px 2px 0;background:var(--bg)}
+.zoom{position:fixed;inset:0;z-index:20;background:rgba(5,9,25,.96);overflow:auto;display:flex;align-items:center}
+.zoom img{width:max(100%,1100px);height:auto;display:block;background:#fff}
+.zoom button{position:fixed;top:10px;right:10px;z-index:21}
+/* quiz */
+.prog{height:10px;border-radius:999px;background:var(--bg2);overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--sun));border-radius:999px}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.pts{font-family:Sora;font-weight:800;color:var(--sun)}
+.kind{font-size:13px;font-weight:700;color:var(--teal);text-transform:none}
+.qtext{font-size:clamp(19px,2.6vw,23px);font-weight:600;line-height:1.35}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:56px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);font-weight:600;font-size:17px}
+.opt.on{border-color:var(--teal);background:#16405a}
+.opt.good{border-color:var(--ok);background:#14493a}
+.opt.bad{border-color:var(--ko);background:#4d1f2b}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:10px;align-items:center}
+.pair .l{font-weight:600}
+.good-f{border-color:var(--ok)!important}
+.bad-f{border-color:var(--ko)!important}
+.gaps{font-size:18px;line-height:2.6}
+.gaps select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:#0e1838;color:var(--ink);padding:4px 8px;font-size:16px;max-width:100%}
+.ord{display:flex;flex-direction:column;gap:8px;padding:0;margin:0;list-style:none}
+.ord li{display:flex;gap:8px;align-items:center;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:6px 8px 6px 14px}
+.ord li span{flex:1;font-weight:600}
+.ord li b{font-family:Sora;color:var(--sun);width:1.4em}
+.ord button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#0e1838;color:var(--ink);font-size:18px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.chk{display:flex;gap:12px;align-items:flex-start;text-align:left;min-height:56px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);font-weight:600;font-size:16px}
+.chk i{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--mute);display:grid;place-items:center;font-style:normal;font-size:16px}
+.chk.on i{background:var(--teal);border-color:var(--teal);color:#0b1431}
+.chk.on i::after{content:"✓"}
+.fig{background:#0e1838;border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;justify-content:center}
+.fig svg{width:100%;max-width:420px;height:auto}
+.nuc{display:inline-grid;grid-template-columns:auto auto;line-height:1;vertical-align:middle;margin:0 1px}
+.nuc sup,.nuc sub{grid-column:1;font-size:.62em;text-align:right;vertical-align:baseline;position:static}
+.nuc sup{grid-row:1}.nuc sub{grid-row:2}
+.nuc em{grid-column:2;grid-row:1/3;font-style:normal;align-self:center;font-weight:700;padding-left:1px}
+.fb{border-radius:16px;padding:14px 16px;border:2px solid var(--line);background:#0e1838}
+.fb.ok{border-color:var(--ok)}.fb.mid{border-color:var(--sun)}.fb.ko{border-color:var(--ko)}
+.fb h3{font-size:20px;margin-bottom:4px}
+.msg{color:var(--sun);font-weight:600;min-height:1.4em}
+.score{font-family:Sora;font-weight:800;font-size:clamp(70px,14vw,130px);line-height:1;color:var(--sun)}
+.rcode{font-family:Sora;font-weight:800;font-size:clamp(44px,10vw,76px);letter-spacing:.12em;background:#fff;color:#0b1431;border-radius:18px;padding:6px 18px}
+/* classement */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.podium div{background:var(--bg2);border:1px solid var(--line);border-radius:18px 18px 6px 6px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.podium .p1{min-height:220px;border-color:var(--sun);grid-column:2;grid-row:1}
+.podium .p2{min-height:180px;grid-column:1;grid-row:1}
+.podium .p3{min-height:150px;grid-column:3;grid-row:1}
+.podium b{font-family:Sora;font-size:clamp(18px,2.4vw,26px);overflow-wrap:anywhere}
+.podium em{font-style:normal;font-family:Sora;font-weight:800;font-size:clamp(30px,4vw,46px);color:var(--sun)}
+.podium span{font-size:14px;color:var(--mute);font-weight:700}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-size:14px}
+td.r,th.r{text-align:right}
+td button{min-height:40px}
+.corr{display:flex;flex-direction:column;gap:10px;margin:0;padding-left:24px}
+.corr b{color:var(--teal)}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+@media(max-width:820px){.hero,.host{grid-template-columns:minmax(0,1fr)}.atom{max-width:300px}.lock .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lock .in .btn{grid-column:1/-1}}
+@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}.podium{gap:6px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><p class="muted">Chargement…</p></div></div>
+<script src="qrcode.js"></script>
+<script>
+{
+const SHARE_URL = "https://memoire94000-dev.github.io/arene-bohr/";
+const TOTAL_SLIDES = 29;
+const app = document.getElementById("app");
+
+/* ---------- outils ---------- */
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nuc = (A, Z, X) => `<span class="nuc"><sup>${A}</sup><sub>${Z}</sub><em>${X}</em></span>`;
+function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const startCode = (S) => String(1000 + (hash("bohr-depart:" + S) % 9000));
+const RC_MOD = 97;
+function resultCode(S, half) { const v = half * RC_MOD + (hash("bohr-res:" + S + ":" + half) % RC_MOD); return String(v).padStart(5, "0"); }
+function readResult(S, code) { const v = parseInt(String(code).replace(/\D/g, ""), 10); if (!Number.isFinite(v)) return null; const half = Math.floor(v / RC_MOD); if (half > MAX * 2) return null; return resultCode(S, half) === String(v).padStart(5, "0") ? half / 2 : null; }
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } },
+};
+const fmt = (n) => String(n).replace(".", ",");
+function norm(s) {
+  return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’']/g, " ").replace(/[^a-z0-9+\- ]/g, " ")
+    .replace(/\b(le|la|les|l|un|une|des|d|de|du|c|est|ce|sont|ca|cela|interaction|interactions|l interaction)\b/g, " ")
+    .split(/\s+/).filter(Boolean).map((w) => (w.length > 3 ? w.replace(/[sx]$/, "") : w)).join(" ");
+}
+function lev(a, b) {
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[n];
+}
+const close = (w, k) => lev(w, k) <= (k.length <= 4 ? 0 : k.length <= 7 ? 1 : 2);
+function openOk(q, raw) {
+  const a = norm(raw); if (!a) return false;
+  const words = a.split(" ");
+  if (q.no && q.no.some((n) => words.some((w) => w.startsWith(n)))) return false;
+  if (q.ok.some((o) => { const k = norm(o); return a === k || close(a, k); })) return true;
+  return (q.kw || []).some((set) => set.every((k) => words.some((w) => close(w, k))));
+}
+
+/* ---------- les 20 questions ---------- */
+const Q = [
+  { t: "qcm", p: 1, q: "La molécule d’eau H<sub>2</sub>O contient…", a: "2 atomes d’hydrogène et 1 atome d’oxygène", o: ["1 atome d’hydrogène et 2 atomes d’oxygène", "2 atomes d’hélium et 1 atome d’oxygène", "3 atomes d’oxygène"], sol: "2 atomes d’hydrogène (H) et 1 atome d’oxygène (O)." },
+  { t: "open", p: 1, q: "Comment s’appelle la particule chargée négativement qui tourne autour du noyau ?", ok: ["électron", "e-"], kw: [["electron"]], ph: "Ta réponse", sol: "L’électron (e⁻)." },
+  { t: "match", p: 1, q: "Associe chaque échelle à l’unité qui sert à y mesurer les distances.", pairs: [["Notre échelle (une table, une salle)", "le mètre (m)"], ["Une molécule", "le nanomètre (10⁻⁹ m)"], ["Un atome", "l’angström (10⁻¹⁰ m)"], ["Un noyau atomique", "le femtomètre (10⁻¹⁵ m)"]], sol: "Mètre pour notre échelle, nanomètre pour la molécule, angström pour l’atome, femtomètre pour le noyau." },
+  { t: "atom", p: 1, q: "Schéma à compléter : nomme chaque élément numéroté de l’atome.", labels: ["Électron", "Noyau", "Neutron", "Proton"], sol: "1 électron, 2 noyau, 3 neutron, 4 proton." },
+  { t: "qcm", p: 2, q: "Dans son état fondamental, l’atome est électriquement neutre. Cela veut dire qu’il possède…", a: "autant de protons que d’électrons", o: ["autant de neutrons que de protons", "autant de neutrons que d’électrons", "plus d’électrons que de protons"], sol: "Autant de protons (+) que d’électrons (−)." },
+  { t: "gaps", p: 2, q: "Texte à trous : complète la description du noyau.", text: "Le noyau d’un atome obéit à la relation A = Z + N. A est le nombre de {0}, Z est le nombre de {1} et N le nombre de {2}. Autour du noyau tournent les {3}.", blanks: ["nucléons", "protons", "neutrons", "électrons"], choices: ["nucléons", "protons", "neutrons", "électrons", "photons"], sol: "A = nucléons, Z = protons, N = neutrons ; les électrons tournent autour." },
+  { t: "order", p: 2, q: "Remets les modèles de l’atome dans l’ordre chronologique, du plus ancien au plus récent.", items: ["Les atomes « à crochets » (Grèce antique)", "Les « atomes composés » de Dalton", "Le modèle de Thomson", "Le modèle de Rutherford", "Le modèle de Bohr", "Le modèle quantique de Schrödinger"], sol: "Crochets (Ve s. av. J.-C.), Dalton (XIXe), Thomson (1903), Rutherford (1911), Bohr (1922), Schrödinger (1927)." },
+  { t: "num", p: 2, q: "L’atome de chlore possède 17 protons et 18 neutrons. Combien possède-t-il de nucléons ?", fields: [{ l: "Nombre de nucléons A", a: 35 }], sol: "A = Z + N = 17 + 18 = 35." },
+  { t: "open", p: 3, q: "Comment appelle-t-on des atomes qui ont le même Z mais un nombre de neutrons différent ?", ok: ["isotopes"], kw: [["isotope"]], no: ["isobare", "isotone"], ph: "Ta réponse", sol: "Des isotopes (exemple : hydrogène, deutérium, tritium)." },
+  { t: "match", p: 3, q: "La fiche d’identité de l’atome : associe chaque grandeur à sa valeur.", pairs: [["Charge de l’électron", "−1,6·10⁻¹⁹ C"], ["Masse de l’électron", "9,1·10⁻³¹ kg"], ["Nombre maximal d’électrons sur la couche n", "2n²"], ["Nombre de nucléons", "A = Z + N"]], extra: ["+1,6·10⁻¹⁹ C", "n²"], sol: "Charge −1,6·10⁻¹⁹ C ; masse 9,1·10⁻³¹ kg ; 2n² électrons au maximum ; A = Z + N." },
+  { t: "num", p: 3, q: "La règle de remplissage des couches est 2n². Combien d’électrons au maximum la couche M (n = 3) peut-elle accueillir ?", fields: [{ l: "Électrons au maximum sur M", a: 18 }], sol: "2 × 3² = 18 électrons." },
+  { t: "qcm", p: 3, q: "Le tritium (A = 3) est un isotope de l’hydrogène (Z = 1). Que peut-on dire de lui ?", a: "Il a 1 proton, 2 neutrons et il est radioactif", o: ["Il a 3 protons et il est stable", "Il a 1 proton, 1 neutron et il est stable", "Il a 2 protons, 1 neutron et il est radioactif"], sol: "1 proton, 2 neutrons (3 − 1), isotope radioactif. Le deutérium (A = 2), lui, est stable." },
+  { t: "shells", p: 4, q: "Schéma à compléter : répartis les 17 électrons de l’atome de chlore (Z = 17) sur ses couches.", core: "Cl", fields: [{ l: "Couche K", a: 2, ring: 0 }, { l: "Couche L", a: 8, ring: 1 }, { l: "Couche M", a: 7, ring: 2 }], sol: "(K)2 (L)8 (M)7." },
+  { t: "match", p: 4, q: "Isotopes, isobares ou isotones ? Classe chaque paire de noyaux.", pairs: [[nuc(14, 6, "C") + " et " + nuc(14, 7, "N"), "isobares (même A)"], [nuc(14, 6, "C") + " et " + nuc(15, 7, "N"), "isotones (même N)"], [nuc(1, 1, "H") + " et " + nuc(3, 1, "H"), "isotopes (même Z)"], [nuc(12, 6, "C") + " et " + nuc(14, 6, "C"), "isotopes (même Z) "]], sol: "¹⁴C/¹⁴N isobares ; ¹⁴C/¹⁵N isotones (8 neutrons chacun) ; ¹H/³H et ¹²C/¹⁴C isotopes." },
+  { t: "gaps", p: 4, q: "Texte à trous : les interactions fondamentales.", text: "La pomme qui tombe de l’arbre illustre l’interaction {0}. Une charge +q et une charge −q s’attirent : c’est l’interaction {1}. La radioactivité β, qui transforme un neutron en proton (ou l’inverse), relève de l’interaction {2}.", blanks: ["gravitationnelle", "électromagnétique", "nucléaire faible"], choices: ["gravitationnelle", "électromagnétique", "nucléaire forte", "nucléaire faible"], sol: "Gravitationnelle, électromagnétique, nucléaire faible." },
+  { t: "multi", p: 4, q: "Coche toutes les affirmations vraies (et seulement elles).", items: [["L’électron est beaucoup plus léger que le proton.", true], ["Chaque élément du tableau périodique est caractérisé par son Z.", true], ["Les isotopes sont représentés sur le tableau périodique.", false], ["1 angström vaut 10⁻⁹ m.", false], ["Le noyau de l’atome est chargé positivement.", true], ["Le deutérium est un isotope radioactif de l’hydrogène.", false]], sol: "Vraies : électron bien plus léger, élément défini par Z, noyau positif. Fausses : isotopes absents du tableau, 1 Å = 10⁻¹⁰ m, deutérium stable." },
+  { t: "num", p: 5, q: `Voici le noyau d’aluminium ${nuc(27, 13, "Al")}. Complète sa fiche (atome dans son état fondamental).`, fields: [{ l: "Protons", a: 13 }, { l: "Neutrons", a: 14 }, { l: "Électrons", a: 13 }], sol: "13 protons, 27 − 13 = 14 neutrons, 13 électrons (atome neutre)." },
+  { t: "open", p: 5, q: "Dans le noyau, les protons (tous chargés +) se repoussent. Pourtant le noyau tient et la matière ne s’effondre pas. Quelle interaction, la plus intense à l’échelle atomique, maintient le noyau ?", ok: ["nucléaire forte", "interaction forte", "force forte", "interaction nucléaire forte", "force nucléaire forte"], kw: [["forte"], ["fort"]], no: ["faible", "gravit", "electro", "magnet"], ph: "Nom de l’interaction", sol: "L’interaction nucléaire forte." },
+  { t: "num", p: 5, q: "Le chlore (Z = 17) existe aussi avec 20 neutrons. Combien de nucléons possède ce noyau, et comment l’appelle-t-on par rapport au chlore à 18 neutrons ?", fields: [{ l: "Nombre de nucléons A", a: 37 }, { l: "C’est un…", a: "isotope", o: ["isotope", "isobare", "isotone", "autre élément"] }], sol: "A = 17 + 20 = 37 ; même Z, donc c’est un isotope du chlore." },
+  { t: "shells", p: 5, q: `Schéma complet de l’atome de fluor ${nuc(19, 9, "F")} : complète le noyau puis les couches électroniques.`, core: "F", fields: [{ l: "Protons", a: 9 }, { l: "Neutrons", a: 10 }, { l: "Couche K", a: 2, ring: 0 }, { l: "Couche L", a: 7, ring: 1 }], rings: 2, sol: "9 protons, 10 neutrons, (K)2 (L)7." },
+];
+const MAX = Q.reduce((s, q) => s + q.p, 0);
+const KIND = { qcm: "QCM", open: "Réponse libre", match: "Associations", atom: "Schéma à compléter", gaps: "Texte à trous", order: "Remise en ordre", num: "Calcul", shells: "Schéma à compléter", multi: "Vrai ou faux" };
+
+/* ---------- vue commune ---------- */
+const logo = `<span class="logo">memor<b>all</b></span>`;
+const footer = `<div class="foot">Memorall · <button id="legal">Mentions légales</button></div>`;
+function view(html) {
+  app.innerHTML = html;
+  window.scrollTo(0, 0);
+  const l = document.getElementById("legal");
+  if (l) l.onclick = legal;
+}
+function atomSVG() {
+  const e = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="11" fill="#2ec4b6" stroke="#0b1431" stroke-width="3"/>`;
+  return `<svg class="atom" viewBox="0 0 400 400" role="img" aria-label="Atome de Bohr : noyau de protons et neutrons, électrons en orbite">
+    <g class="orb"><ellipse cx="200" cy="200" rx="185" ry="68" fill="none" stroke="#5b6cb8" stroke-width="3"/>${e(385, 200)}</g>
+    <g class="orb"><ellipse cx="200" cy="200" rx="185" ry="68" transform="rotate(60 200 200)" fill="none" stroke="#5b6cb8" stroke-width="3"/>${e(108, 40)}</g>
+    <g class="orb"><ellipse cx="200" cy="200" rx="185" ry="68" transform="rotate(-60 200 200)" fill="none" stroke="#5b6cb8" stroke-width="3"/>${e(108, 360)}</g>
+    <circle cx="200" cy="200" r="58" fill="#ffd166" opacity=".9"/>
+    ${[[182, 182, 1], [214, 178, 0], [228, 205, 1], [196, 210, 0], [170, 212, 0], [205, 232, 1], [190, 192, 1]].map(([x, y, p]) => `<circle cx="${x}" cy="${y}" r="21" fill="${p ? "#ff6b57" : "#f4a259"}" stroke="#0b1431" stroke-width="2.5"/>`).join("")}
+  </svg>`;
+}
+function drawQR(text) {
+  if (typeof qrcode === "undefined" || !text) return `<div class="url">${esc(text || "")}</div>`;
+  const q = qrcode(0, "M"); q.addData(text); q.make();
+  const n = q.getModuleCount(); let d = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`;
+  return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" role="img" aria-label="QR code de la session" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#0b1431"/></svg>`;
+}
+function legal() {
+  view(`<div class="wrap narrow"><div class="top">${logo}<button class="link" id="back">Retour</button></div>
+    <h2>Mentions légales</h2>
+    <div class="panel">
+      <p><b>Éditeur.</b> MEMORALL SAS, SIREN 943 720 250, 3 rue Cassette, 75006 Paris. Directeur de la publication : Florian Manicardi. Contact : contact@memorall.fr</p>
+      <p><b>Hébergement.</b> GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+      <p><b>Données.</b> Aucun compte n’est demandé et rien n’est envoyé. Le prénom et les réponses restent sur l’appareil de l’élève ; le classement reste sur l’appareil du professeur.</p>
+    </div></div>`);
+  document.getElementById("back").onclick = route;
+}
+
+/* ---------- accueil ---------- */
+function home() {
+  view(`<div class="wrap"><div class="top">${logo}<span class="badge">Physique · 20 questions · ${MAX} points</span></div>
+    <section class="hero">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h1>L’Arène de Bohr</h1>
+        <p class="muted">Protons, neutrons, électrons, couches K, L, M, isotopes et interactions fondamentales : vingt questions de plus en plus difficiles sur le modèle de l’atome de Bohr. Les élèves révisent d’abord le cours sur leur téléphone, puis la compétition démarre à ton signal.</p>
+        <div class="row"><button class="btn primary big" id="prof">Ouvrir l’écran professeur</button></div>
+        <p class="small muted">Élève ? Scanne le QR code affiché au tableau pour rejoindre la partie.</p>
+      </div>
+      ${atomSVG()}
+    </section>${footer}</div>`);
+  document.getElementById("prof").onclick = () => { location.hash = "prof"; };
+}
+
+/* ---------- écran professeur ---------- */
+const PK = "bohr:prof";
+function prof() {
+  let st = store.get(PK);
+  if (!st || !st.S) { st = { S: String(100000 + Math.floor(Math.random() * 900000)), phase: "prep", rows: [] }; store.set(PK, st); }
+  const save = () => store.set(PK, st);
+  const link = SHARE_URL ? `${SHARE_URL}#s-${st.S}` : "";
+  const top = `<div class="top">${logo}<div class="row"><span class="badge">Session ${esc(st.S)}</span><button class="link" id="reset">Nouvelle session</button></div></div>`;
+  const bindReset = () => {
+    const b = document.getElementById("reset");
+    b.onclick = () => {
+      if (b.dataset.sure) { store.set(PK, null); prof(); return; }
+      b.dataset.sure = "1"; b.textContent = "Confirmer : tout effacer ?";
+      setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = "Nouvelle session"; } }, 4000);
+    };
+  };
+  const qrCard = (lbl) => `<div class="qr"><div class="lbl">${lbl}</div>${drawQR(link)}${link ? `<div class="url">${esc(link.replace(/^https?:\/\//, ""))}</div>` : ""}</div>`;
+
+  if (st.phase === "prep") {
+    view(`<div class="wrap">${top}
+      <div class="host">${qrCard("Scanne pour réviser")}
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <h1>Révisez le cours</h1>
+          <div class="panel"><h3>Déroulé</h3>
+            <ol class="steps"><li>Chaque élève scanne le QR code, écrit son prénom et révise les 29 diapositives du cours.</li>
+            <li>Quand tu lances la compétition, un code de départ s’affiche ici. Les élèves le tapent : le cours disparaît et les 20 questions commencent.</li>
+            <li>À la fin, chaque élève obtient un code résultat. Saisis-les pour afficher le classement.</li></ol>
+            <p class="small muted">La vitesse ne compte pas. Les dernières questions rapportent plus (1 à 5 points, ${MAX} au total). « Je ne sais pas » vaut 0 point.</p>
+          </div>
+          <button class="btn primary big" id="go">Lancer la compétition</button>
+        </div>
+      </div>${footer}</div>`);
+    bindReset();
+    document.getElementById("go").onclick = () => { st.phase = "live"; save(); prof(); };
+    return;
+  }
+  if (st.phase === "live") {
+    view(`<div class="wrap">${top}
+      <div class="panel" style="align-items:center;text-align:center">
+        <h2>C’est parti ! Tapez ce code de départ</h2>
+        <div class="code">${startCode(st.S)}</div>
+        <p class="muted" style="max-width:60ch">Le cours disparaît des téléphones dès que le code est validé. Prenez votre temps : seule la justesse des réponses compte.</p>
+      </div>
+      <div class="host">${qrCard("Retardataires : scannez")}
+        <div class="panel"><h3>Quand tout le monde a terminé</h3><p class="muted">Chaque élève voit son score et un code résultat à cinq chiffres. Passe au classement pour les saisir.</p>
+        <div class="row"><button class="btn primary big" id="rank">Passer au classement</button><button class="btn ghost" id="back">Revenir à la révision</button></div></div>
+      </div>${footer}</div>`);
+    bindReset();
+    document.getElementById("rank").onclick = () => { st.phase = "end"; save(); prof(); };
+    document.getElementById("back").onclick = () => { st.phase = "prep"; save(); prof(); };
+    return;
+  }
+  // classement
+  view(`<div class="wrap">${top}
+    <h1>Classement</h1>
+    <div id="podium"></div>
+    <div class="host" style="grid-template-columns:minmax(0,380px) minmax(0,1fr)">
+      <form class="panel" id="add" autocomplete="off">
+        <h3>Ajouter un élève</h3>
+        <label class="small muted" for="nm">Prénom</label><input class="field" id="nm" maxlength="24" required>
+        <label class="small muted" for="cd">Code résultat (5 chiffres)</label><input class="field" id="cd" inputmode="numeric" maxlength="7" required>
+        <button class="btn primary" type="submit">Ajouter au classement</button>
+        <div class="msg" id="msg"></div>
+        <p class="small muted">Le code donne le score exact de l’élève et ne fonctionne que pour cette session. Code de départ : ${startCode(st.S)}.</p>
+      </form>
+      <div class="panel"><div id="list"></div></div>
+    </div>
+    <details class="panel"><summary>Voir le corrigé des 20 questions</summary>
+      <ol class="corr">${Q.map((q) => `<li><span class="muted">${q.p} pt${q.p > 1 ? "s" : ""} · ${KIND[q.t]}</span><br>${q.q}<br><b>${q.sol}</b></li>`).join("")}</ol>
+    </details>
+    <div class="row"><button class="btn ghost" id="back">Revenir au code de départ</button></div>
+    ${footer}</div>`);
+  bindReset();
+  document.getElementById("back").onclick = () => { st.phase = "live"; save(); prof(); };
+  const draw = () => {
+    const rows = st.rows.slice().sort((a, b) => b.s - a.s);
+    let rank = 0, last = null;
+    rows.forEach((r, i) => { if (r.s !== last) { rank = i + 1; last = r.s; } r.rk = rank; });
+    const pod = rows.slice(0, 3);
+    document.getElementById("podium").innerHTML = pod.length ? `<div class="podium">${pod.map((r, i) => `<div class="p${i + 1}"><span>${r.rk === 1 ? "1er" : r.rk + "e"}</span><b>${esc(r.n)}</b><em>${fmt(r.s)}</em><span>sur ${MAX}</span></div>`).join("")}</div>` : "";
+    document.getElementById("list").innerHTML = rows.length
+      ? `<table><tr><th>#</th><th>Élève</th><th class="r">Points</th><th></th></tr>${rows.map((r) => `<tr><td>${r.rk}</td><td>${esc(r.n)}</td><td class="r"><b>${fmt(r.s)}</b> / ${MAX}</td><td class="r"><button class="link" data-id="${esc(r.id)}" aria-label="Retirer ${esc(r.n)}">Retirer</button></td></tr>`).join("")}</table>`
+      : `<p class="muted">Aucun score saisi pour l’instant.</p>`;
+    document.querySelectorAll("#list button[data-id]").forEach((b) => { b.onclick = () => { st.rows = st.rows.filter((r) => r.id !== b.dataset.id); save(); draw(); }; });
+  };
+  document.getElementById("add").onsubmit = (e) => {
+    e.preventDefault();
+    const nm = document.getElementById("nm"), cd = document.getElementById("cd"), msg = document.getElementById("msg");
+    const n = nm.value.trim().slice(0, 24), s = readResult(st.S, cd.value);
+    if (!n) { msg.textContent = "Écris le prénom."; return; }
+    if (s === null) { msg.textContent = "Ce code ne correspond à aucun score de cette session."; return; }
+    st.rows.push({ id: String(Date.now()) + Math.random().toString(36).slice(2, 6), n, s }); save();
+    msg.textContent = `${n} : ${fmt(s)} points.`; nm.value = ""; cd.value = ""; nm.focus(); draw();
+  };
+  draw();
+}
+
+/* ---------- espace élève ---------- */
+function student(S) {
+  const K = "bohr:el:" + S;
+  let st = store.get(K) || { name: "", started: false, i: 0, res: [], open: false };
+  const save = () => store.set(K, st);
+  if (st.done) return finish();
+  if (st.started) return question();
+  revise();
+
+  function revise() {
+    const slides = Array.from({ length: TOTAL_SLIDES }, (_, i) => i + 1);
+    view(`<div class="lock"><form class="in" id="f" autocomplete="off">
+        <div><label for="nm">Ton prénom</label><input class="field" id="nm" maxlength="24" value="${esc(st.name)}" required></div>
+        <div><label for="cd">Code de départ (au tableau)</label><input class="field" id="cd" inputmode="numeric" maxlength="4" placeholder="– – – –"></div>
+        <button class="btn primary" type="submit">Commencer</button>
+      </form><div class="msg small" id="msg" style="max-width:1000px;margin:6px auto 0"></div></div>
+      <div class="wrap" style="max-width:1032px">
+        <div class="top">${logo}<span class="badge">Session ${esc(S)}</span></div>
+        <div><h2>Révise le cours</h2><p class="muted">Le modèle de l’atome de Bohr, diapositives 1 à 29. Touche une diapositive pour l’agrandir. Dès que ton professeur donne le code, le cours disparaît et la compétition commence : 20 questions, de 1 à 5 points.</p></div>
+        <div class="slides">${slides.map((n) => `<figure><img src="slides/p-${String(n).padStart(2, "0")}.jpg" alt="Diapositive ${n} du cours sur le modèle de l’atome de Bohr" loading="${n < 3 ? "eager" : "lazy"}" data-n="${n}"></figure><figcaption>${n} / ${TOTAL_SLIDES}</figcaption>`).join("")}</div>
+        ${footer}</div>`);
+    const nm = document.getElementById("nm");
+    nm.oninput = () => { st.name = nm.value.trim().slice(0, 24); save(); };
+    document.querySelectorAll(".slides img").forEach((im) => { im.onclick = () => zoom(im.src, im.alt); });
+    document.getElementById("f").onsubmit = (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg");
+      st.name = nm.value.trim().slice(0, 24);
+      if (!st.name) { msg.textContent = "Écris ton prénom avant de commencer."; nm.focus(); return; }
+      if (document.getElementById("cd").value.trim() !== startCode(S)) { msg.textContent = "Ce n’est pas le code de départ. Attends le signal de ton professeur."; return; }
+      st.started = true; st.i = 0; st.res = []; st.open = false; save();
+      question();
+    };
+  }
+  function zoom(src, alt) {
+    const z = document.createElement("div");
+    z.className = "zoom";
+    z.innerHTML = `<button class="btn" type="button">Fermer</button><img alt="${esc(alt)}">`;
+    z.querySelector("img").src = src;
+    const shut = () => { z.remove(); removeEventListener("keydown", key); };
+    const key = (e) => { if (e.key === "Escape") shut(); };
+    z.querySelector("button").onclick = shut;
+    addEventListener("keydown", key);
+    document.body.appendChild(z);
+  }
+
+  function question() {
+    const i = st.i, q = Q[i], r = rng(hash(S + "|" + st.name + "|" + i));
+    const score = st.res.reduce((s, x) => s + x.pts, 0);
+    view(`<div class="wrap narrow">
+      <div class="top">${logo}<span class="badge">${esc(st.name)} · ${fmt(score)} pt${score > 1 ? "s" : ""}</span></div>
+      <div class="prog" aria-hidden="true"><i style="width:${(i / Q.length) * 100}%"></i></div>
+      <div class="panel" id="qp">
+        <div class="qhead"><span class="kind">Question ${i + 1} / ${Q.length} · ${KIND[q.t]}</span><span class="pts">${q.p} point${q.p > 1 ? "s" : ""}</span></div>
+        <div class="qtext">${q.q}</div>
+        <div id="body">${render(q, r)}</div>
+        <div class="msg" id="msg"></div>
+        <div class="row" id="acts"><button class="btn primary big" id="ok">Valider</button><button class="btn ghost" id="idk">Je ne sais pas</button></div>
+        <div id="fb"></div>
+      </div>${footer}</div>`);
+    wire(q);
+    document.getElementById("ok").onclick = () => {
+      const g = grade(q);
+      if (g === null) { document.getElementById("msg").textContent = "Réponds à tout, ou choisis « Je ne sais pas »."; return; }
+      done(q, g, false);
+    };
+    document.getElementById("idk").onclick = () => done(q, 0, true);
+  }
+  function done(q, frac, skip) {
+    const pts = skip ? 0 : Math.floor(q.p * frac * 2 + 1e-9) / 2;
+    st.res[st.i] = { pts, skip };
+    st.i += 1;
+    if (st.i >= Q.length) st.done = true;
+    save();
+    document.getElementById("msg").textContent = "";
+    document.querySelectorAll("#body button, #body input, #body select").forEach((el) => { el.disabled = true; });
+    if (!skip) mark(q);
+    const cls = skip ? "ko" : pts === q.p ? "ok" : pts > 0 ? "mid" : "ko";
+    const head = skip ? "Pas de réponse : 0 point" : pts === q.p ? `Bravo ! +${fmt(pts)} point${pts > 1 ? "s" : ""}` : pts > 0 ? `En partie juste : +${fmt(pts)} sur ${q.p}` : "Raté : 0 point";
+    document.getElementById("acts").innerHTML = `<button class="btn primary big" id="next">${st.done ? "Voir mon score" : "Question suivante"}</button>`;
+    document.getElementById("fb").innerHTML = `<div class="fb ${cls}"><h3>${head}</h3><div>${q.sol}</div></div>`;
+    const nx = document.getElementById("next");
+    nx.onclick = () => (st.done ? finish() : question());
+    nx.focus();
+  }
+  function finish() {
+    const score = st.res.reduce((s, x) => s + x.pts, 0);
+    const full = st.res.filter((x, k) => x.pts === Q[k].p).length;
+    const code = resultCode(S, Math.round(score * 2));
+    view(`<div class="wrap narrow" style="text-align:center;align-items:center">
+      <div class="top" style="width:100%">${logo}<span class="badge">Session ${esc(S)}</span></div>
+      <h2>Bravo ${esc(st.name)} !</h2>
+      <div class="score">${fmt(score)}</div>
+      <div style="font-weight:700">points sur ${MAX}</div>
+      <p class="muted">${full} réponse${full > 1 ? "s" : ""} parfaite${full > 1 ? "s" : ""} sur ${Q.length}.</p>
+      <div class="panel" style="align-items:center;width:100%">
+        <div class="muted" style="font-weight:700">Ton code résultat, à donner au professeur</div>
+        <div class="rcode">${code}</div>
+      </div>
+      ${footer}</div>`);
+  }
+
+  /* rendu de chaque type de question */
+  function render(q, r) {
+    if (q.t === "qcm") return `<div class="opts">${shuffle([q.a, ...q.o], r).map((o) => `<button class="opt" type="button" data-v="${esc(o)}">${o}</button>`).join("")}</div>`;
+    if (q.t === "open") return `<input class="field" id="ans" maxlength="80" autocomplete="off" placeholder="${esc(q.ph || "")}" aria-label="Ta réponse">`;
+    if (q.t === "match") {
+      const opts = shuffle([...new Set(q.pairs.map((p) => p[1].trim()).concat(q.extra || []))], r);
+      return `<div class="opts">${q.pairs.map((p, k) => `<div class="pair"><div class="l">${p[0]}</div><select class="field" data-k="${k}" aria-label="Associer"><option value="">Choisir…</option>${opts.map((o) => `<option>${esc(o)}</option>`).join("")}</select></div>`).join("")}</div>`;
+    }
+    if (q.t === "atom") {
+      const opts = shuffle(q.labels, r);
+      return `<div class="fig">${atomFigure()}</div><div class="fields" style="margin-top:12px">${q.labels.map((_, k) => `<label>Repère ${k + 1}<select class="field" data-k="${k}"><option value="">Choisir…</option>${opts.map((o) => `<option>${esc(o)}</option>`).join("")}</select></label>`).join("")}</div>`;
+    }
+    if (q.t === "gaps") {
+      const opts = shuffle(q.choices, r);
+      return `<p class="gaps">${esc(q.text).replace(/\{(\d)\}/g, (_, k) => `<select data-k="${k}" aria-label="Trou ${+k + 1}"><option value="">……</option>${opts.map((o) => `<option>${esc(o)}</option>`).join("")}</select>`)}</p>`;
+    }
+    if (q.t === "order") {
+      let o = shuffle(q.items.map((_, k) => k), r);
+      if (o.every((v, k) => v === k)) o = o.reverse();
+      return `<ol class="ord" id="ord">${o.map((k) => `<li data-k="${k}"><b></b><span>${esc(q.items[k])}</span><button type="button" data-d="-1" aria-label="Monter">↑</button><button type="button" data-d="1" aria-label="Descendre">↓</button></li>`).join("")}</ol>`;
+    }
+    if (q.t === "num") return `<div class="fields">${q.fields.map((f, k) => `<label>${f.l}${f.o ? `<select class="field" data-k="${k}"><option value="">Choisir…</option>${f.o.map((o) => `<option>${esc(o)}</option>`).join("")}</select>` : `<input class="field" data-k="${k}" inputmode="numeric" maxlength="4" autocomplete="off">`}</label>`).join("")}</div>`;
+    if (q.t === "shells") return `<div class="fig" id="shfig">${shellFigure(q, [])}</div><div class="fields" style="margin-top:12px">${q.fields.map((f, k) => `<label>${f.l}<input class="field" data-k="${k}" inputmode="numeric" maxlength="3" autocomplete="off"></label>`).join("")}</div>`;
+    if (q.t === "multi") return `<div class="opts">${shuffle(q.items.map((_, k) => k), r).map((k) => `<button class="chk" type="button" data-k="${k}" aria-pressed="false"><i></i><span>${esc(q.items[k][0])}</span></button>`).join("")}</div>`;
+    return "";
+  }
+  function wire(q) {
+    const body = document.getElementById("body");
+    if (q.t === "qcm") body.querySelectorAll(".opt").forEach((b) => { b.onclick = () => { body.querySelectorAll(".opt").forEach((x) => x.classList.toggle("on", x === b)); }; });
+    if (q.t === "open") { const a = document.getElementById("ans"); a.focus(); a.onkeydown = (e) => { if (e.key === "Enter") document.getElementById("ok").click(); }; }
+    if (q.t === "order") {
+      const ol = document.getElementById("ord");
+      const num = () => ol.querySelectorAll("li").forEach((li, k) => { li.querySelector("b").textContent = k + 1; });
+      ol.onclick = (e) => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        const li = b.closest("li"), d = +b.dataset.d;
+        if (d < 0 && li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling);
+        if (d > 0 && li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li);
+        num(); b.focus();
+      };
+      num();
+    }
+    if (q.t === "shells") body.querySelectorAll("input").forEach((inp) => { inp.oninput = () => { document.getElementById("shfig").innerHTML = shellFigure(q, [...body.querySelectorAll("input")].map((x) => x.value)); }; });
+    if (q.t === "multi") body.querySelectorAll(".chk").forEach((b) => { b.onclick = () => { b.classList.toggle("on"); b.setAttribute("aria-pressed", b.classList.contains("on")); }; });
+  }
+  function grade(q) {
+    const body = document.getElementById("body");
+    if (q.t === "qcm") { const on = body.querySelector(".opt.on"); return on ? (on.dataset.v === q.a ? 1 : 0) : null; }
+    if (q.t === "open") { const v = document.getElementById("ans").value; return v.trim() ? (openOk(q, v) ? 1 : 0) : null; }
+    if (q.t === "match" || q.t === "atom" || q.t === "gaps" || q.t === "num" || q.t === "shells") {
+      const els = [...body.querySelectorAll("select,input")];
+      if (els.some((el) => !el.value.trim())) return null;
+      return els.filter((el) => right(q, +el.dataset.k, el.value)).length / els.length;
+    }
+    if (q.t === "order") { const li = [...body.querySelectorAll("li")]; return li.filter((x, k) => +x.dataset.k === k).length / li.length; }
+    if (q.t === "multi") { const b = [...body.querySelectorAll(".chk")]; return b.filter((x) => x.classList.contains("on") === q.items[+x.dataset.k][1]).length / b.length; }
+    return 0;
+  }
+  function right(q, k, v) {
+    if (q.t === "match") return v.trim() === q.pairs[k][1].trim();
+    if (q.t === "atom") return v === q.labels[k];
+    if (q.t === "gaps") return v === q.blanks[k];
+    const f = q.fields[k];
+    return f.o ? v === f.a : parseInt(v, 10) === f.a;
+  }
+  function mark(q) {
+    const body = document.getElementById("body");
+    if (q.t === "qcm") body.querySelectorAll(".opt").forEach((b) => { if (b.dataset.v === q.a) b.classList.add("good"); else if (b.classList.contains("on")) b.classList.add("bad"); });
+    if (q.t === "open") { const a = document.getElementById("ans"); a.classList.add(openOk(q, a.value) ? "good-f" : "bad-f"); }
+    if (["match", "atom", "gaps", "num", "shells"].includes(q.t)) body.querySelectorAll("select,input").forEach((el) => el.classList.add(right(q, +el.dataset.k, el.value) ? "good-f" : "bad-f"));
+    if (q.t === "order") body.querySelectorAll("li").forEach((li, k) => li.classList.add(+li.dataset.k === k ? "good-f" : "bad-f"));
+    if (q.t === "multi") body.querySelectorAll(".chk").forEach((b) => b.classList.add(b.classList.contains("on") === q.items[+b.dataset.k][1] ? "good-f" : "bad-f"));
+  }
+}
+
+/* ---------- schémas ---------- */
+function atomFigure() {
+  const tag = (x, y, n) => `<circle cx="${x}" cy="${y}" r="15" fill="#ffd166"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="17" fill="#0b1431">${n}</text>`;
+  const ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffd166" stroke-width="2.5"/>`;
+  return `<svg viewBox="0 0 420 320" role="img" aria-label="Schéma d’un atome avec quatre repères numérotés">
+    <ellipse cx="190" cy="160" rx="160" ry="56" fill="none" stroke="#5b6cb8" stroke-width="3"/>
+    <ellipse cx="190" cy="160" rx="160" ry="56" transform="rotate(60 190 160)" fill="none" stroke="#5b6cb8" stroke-width="3"/>
+    <ellipse cx="190" cy="160" rx="160" ry="56" transform="rotate(-60 190 160)" fill="none" stroke="#5b6cb8" stroke-width="3"/>
+    <circle cx="350" cy="160" r="10" fill="#2ec4b6"/><circle cx="110" cy="21" r="10" fill="#2ec4b6"/><circle cx="110" cy="299" r="10" fill="#2ec4b6"/><circle cx="30" cy="160" r="10" fill="#2ec4b6"/>
+    <circle cx="190" cy="160" r="48" fill="#ffd166" opacity=".85"/>
+    <circle cx="174" cy="146" r="17" fill="#ff6b57" stroke="#0b1431" stroke-width="2"/><text x="174" y="152" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">+</text>
+    <circle cx="205" cy="144" r="17" fill="#f4a259" stroke="#0b1431" stroke-width="2"/>
+    <circle cx="214" cy="172" r="17" fill="#ff6b57" stroke="#0b1431" stroke-width="2"/><text x="214" y="178" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">+</text>
+    <circle cx="182" cy="178" r="17" fill="#f4a259" stroke="#0b1431" stroke-width="2"/>
+    ${ln(120, 21, 300, 30)}${tag(318, 30, 1)}
+    ${ln(232, 128, 330, 95)}${tag(348, 92, 2)}
+    ${ln(182, 186, 300, 250)}${tag(316, 258, 3)}
+    ${ln(214, 182, 380, 205)}${tag(396, 210, 4)}
+  </svg>`;
+}
+function shellFigure(q, vals) {
+  const shellFields = q.fields.map((f, k) => ({ f, k })).filter((x) => x.f.ring !== undefined);
+  const nR = q.rings || shellFields.length, R = [70, 112, 150];
+  const names = ["K", "L", "M"];
+  let s = `<svg viewBox="0 0 340 340" role="img" aria-label="Couches électroniques autour du noyau">`;
+  for (let i = 0; i < nR; i++) s += `<circle cx="170" cy="170" r="${R[i]}" fill="none" stroke="#5b6cb8" stroke-width="3"/><text x="${170 + R[i] * 0.7 + 6}" y="${170 - R[i] * 0.7 - 6}" fill="#a9b4dd" font-family="Sora,sans-serif" font-weight="700" font-size="16">${names[i]}</text>`;
+  shellFields.forEach(({ f, k }) => {
+    const n = Math.max(0, Math.min(18, parseInt(vals[k], 10) || 0)), r = R[f.ring];
+    for (let j = 0; j < n; j++) { const a = (j / n) * 2 * Math.PI - Math.PI / 2; s += `<circle cx="${(170 + r * Math.cos(a)).toFixed(1)}" cy="${(170 + r * Math.sin(a)).toFixed(1)}" r="8" fill="#2ec4b6" stroke="#0b1431" stroke-width="2"/>`; }
+  });
+  s += `<circle cx="170" cy="170" r="38" fill="#ff6b57" stroke="#ffd166" stroke-width="4"/><text x="170" y="178" text-anchor="middle" fill="#fff" font-family="Sora,sans-serif" font-weight="800" font-size="24">${q.core}</text></svg>`;
+  return s;
+}
+
+/* ---------- routage ---------- */
+function route() {
+  const h = location.hash.slice(1);
+  const m = h.match(/^s-(\d{6})$/);
+  if (m) student(m[1]);
+  else if (h === "prof") prof();
+  else home();
+}
+addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
